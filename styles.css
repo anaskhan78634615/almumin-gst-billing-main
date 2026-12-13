@@ -291,54 +291,6 @@ body { min-width: 320px; }
 }
 
 
-/* GST-Billing Cloud Login */
-
-.cloud-login {
-  max-width: 480px;
-  margin: 20px auto;
-  padding: 22px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-}
-
-.cloud-login h2 {
-  margin: 0 0 18px;
-  font-size: 20px;
-  color: #122c50;
-}
-
-.cloud-login-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.cloud-login-fields input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-}
-
-.cloud-login-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.cloud-login #loginStatus {
-  margin-bottom: 0;
-  font-size: 14px;
-}
-
-@media (max-width: 520px) {
-  .cloud-login {
-    margin: 12px;
-    padding: 16px;
-  }
-}
-
-
 /* Responsive interface upgrade; print stylesheet remains unchanged. */
 @media screen {
   body { min-width: 0; }
@@ -383,9 +335,6 @@ body { min-width: 320px; }
 }
 
 [hidden] { display: none !important; }
-.cloud-login { max-width: 440px; margin: 24px auto; }
-.cloud-login label { margin-bottom: 12px; }
 .saved-entry { display: flex; align-items: stretch; gap: 8px; }
 #savedList .saved-entry > button:first-child { flex: 1; min-width: 0; }
 #savedList .delete-invoice { width: auto; flex: 0 0 auto; background: #fee2e2; color: #991b1b; text-align: center; }
-@media print { #loginPanel { display: none !important; } }

@@ -38,7 +38,7 @@ const TABLE = 'billing_shared_invoices';
 const BACKUP_FORMAT = 'almumin-cloud-shared-v1';
 const db = window.supabase && SUPABASE_KEY !== 'YOUR_PUBLISHABLE_KEY'
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
     })
   : null;
 let current = null;
@@ -354,45 +354,8 @@ window.addEventListener('beforeunload', event => {
   }
 });
 displayInvoice();
-async function unlockBilling() {
+runAction(async () => {
+  status('Loading cloud invoices…');
   await refreshList();
-  $('loginPanel').hidden = true;
-  document.querySelector('.toolbar').hidden = false;
-  document.querySelector('.wrap').hidden = false;
   status('Ready. New invoices sync as drafts while you type.');
-}
-$('loginForm').addEventListener('submit', async event => {
-  event.preventDefault();
-  const button = event.submitter;
-  if (button) button.disabled = true;
-  try {
-    if (!db) throw new Error('Configure Supabase first.');
-    const result = await db.auth.signInWithPassword({email: $('loginEmail').value.trim(), password: $('loginPassword').value});
-    if (result.error) throw result.error;
-    $('loginPassword').value = '';
-    await unlockBilling();
-  } catch (error) { $('loginStatus').textContent = error.message; }
-  finally { if (button) button.disabled = false; }
 });
-async function logoutBilling() {
-  if (busy) return;
-  await runAction(async () => {
-    if (!await beforeSwitch()) return;
-    const result = await db.auth.signOut();
-    if (result.error) throw result.error;
-    clearTimeout(timer); current = null; dirty = false; conflict = false;
-    displayInvoice(); $('savedList').replaceChildren();
-    document.querySelector('.toolbar').hidden = true;
-    document.querySelector('.wrap').hidden = true;
-    $('loginPanel').hidden = false;
-    $('loginStatus').textContent = 'Logged out.';
-  });
-}
-(async () => {
-  try {
-    if (!db) return;
-    const {data, error} = await db.auth.getSession();
-    if (error) throw error;
-    if (data.session) await unlockBilling();
-  } catch (error) { $('loginStatus').textContent = error.message; }
-})();
