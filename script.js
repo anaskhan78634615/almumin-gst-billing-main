@@ -217,15 +217,16 @@ function saveInvoice() {
     clearTimeout(timer);
     if (pendingWrite) await pendingWrite;
     if (conflict) throw new Error('Reopen this invoice to load the latest copy before saving.');
+    await loadPaymentState();
     const wasNew = current?.status !== 'saved';
     if (!wasNew) {
       validateSavedEdit(formData(), originalSavedPayload, paid({id:current.id}));
-      if (!confirm('Update this saved invoice? Already issued GST invoices may require a formal correction. Payment validation covers this browser only.')) return;
+      if (!confirm('Update this saved invoice? Already issued GST invoices may require a formal correction. Payment validation uses latest cloud payment data.')) return;
     } else {
       await ensureCustomer(formData());
     }
     await writeInvoice('saved');
-    if (wasNew && typeof biz !== 'undefined') { biz.newBills.push(current.id); persist(); }
+    
     await refreshList();
   });
 }
@@ -309,6 +310,7 @@ async function refreshList() {
 function deleteSavedInvoice(row) {
   return runAction(async () => {
     if (!mastersReady) throw new Error('Customer Master not loaded. Reload before deleting.');
+    await loadPaymentState();
     if (typeof biz !== 'undefined' && biz.payments.some(p => p.bill === row.id)) throw new Error('This invoice has recorded payments. Review its ledger before deletion.');
     if (!confirm('Permanently delete ' + (row.status === 'draft' ? 'draft ' : 'invoice ') + (row.number || 'Untitled draft') + '? This cannot be undone without a backup.')) return;
     clearTimeout(timer);
@@ -326,7 +328,7 @@ function deleteSavedInvoice(row) {
       originalSavedPayload = null; updateEditMode();
       displayInvoice();
     }
-    if (typeof biz !== 'undefined') { biz.verified = biz.verified.filter(id => id !== row.id); biz.newBills = biz.newBills.filter(id => id !== row.id); bills = bills.filter(b => b.id !== row.id); persist(); refreshChoices(); }
+    if (typeof biz !== 'undefined') { biz.verified = biz.verified.filter(id => id !== row.id); biz.newBills = biz.newBills.filter(id => id !== row.id); bills = bills.filter(b => b.id !== row.id); refreshChoices(); }
     status(row.status === 'draft' ? 'Draft deleted.' : 'Invoice deleted.');
     try { await refreshList(); } catch (error) { status('Invoice deleted. Refresh the saved list to update it.'); }
   });
@@ -425,6 +427,7 @@ async function loadAuthenticatedInvoices() {
     await refreshList();
     await refreshBusinessInvoices();
     await initializeMasters();
+    try { await loadPaymentState(); } catch(e) { status(e.message); return; }
     status('Ready. New invoices sync as drafts while you type.');
   });
 }
