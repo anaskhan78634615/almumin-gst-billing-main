@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#122c50">
   <title>AL-MUMIN GST Billing</title>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("gst-theme") === "dark" ? "dark" : "light"; } catch(e) {}</script>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=secure-logo2">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
-<section id="authGate" aria-labelledby="authTitle"><form id="authForm" class="panel auth-card"><h1 id="authTitle">AL-MUMIN GROUPS</h1><p>GST Billing &amp; Business Management</p><h2>Secure Admin Access</h2><label>Email Address<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><p class="hint">Your session stays signed in on this browser. Use Lock / Sign out on shared devices.</p><button id="authSubmit" type="submit">Secure Login</button><p id="authMessage" role="status">Checking session…</p></form></section>
+<section id="authGate" aria-labelledby="authTitle"><form id="authForm" class="panel auth-card"><header class="auth-brand"><img class="auth-logo" src="icons/aeron-login.webp" alt="Aeron Professional" width="144" height="144"><h1 id="authTitle">AL-MUMIN GROUPS</h1><p>GST Billing &amp; Business Management</p><h2>Secure Admin Access</h2></header><label>Email Address<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><p class="hint">Your session stays signed in on this browser. Use Lock / Sign out on shared devices.</p><button id="authSubmit" type="submit">Secure Login</button><p id="authMessage" role="status">Checking session…</p></form></section>
 <div id="privateApp" hidden inert>
 
 
