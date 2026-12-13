@@ -346,3 +346,5 @@ body { min-width: 320px; }
   html[data-theme="dark"] button.secondary { background:#334155; color:#f1f5f9; }
   html[data-theme="dark"] #savedList .delete-invoice { background:#55252e; color:#fecaca; }
 }
+@media screen {#businessPanel[hidden],#billingMain[hidden]{display:none!important} #actionMenu{max-height:80vh;overflow:auto} .bizcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.bizcards>div{border:1px solid currentColor;border-radius:8px;padding:14px}.bizcards strong{display:block;font-size:1.3rem;margin-top:8px}#businessPanel form{margin:14px 0}#businessPanel details{padding:12px 0}#businessPanel td{white-space:normal} }
+@media print {#businessPanel{display:none!important}}

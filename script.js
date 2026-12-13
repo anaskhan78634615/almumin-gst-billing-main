@@ -196,7 +196,9 @@ function saveInvoice() {
     clearTimeout(timer);
     if (pendingWrite) await pendingWrite;
     if (conflict) throw new Error('Reopen this invoice to load the latest copy before saving.');
+    const wasNew = current?.status !== 'saved';
     await writeInvoice('saved');
+    if (wasNew && typeof biz !== 'undefined') { biz.newBills.push(current.id); persist(); }
     await refreshList();
   });
 }
