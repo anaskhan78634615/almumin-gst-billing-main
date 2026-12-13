@@ -220,6 +220,18 @@ async function readAll(columns) {
   }
 }
 
+// Sort by financial year, then numerical invoice sequence, newest first.
+function compareInvoiceNumbers(a, b) {
+  const parse = row => String(row.number || '').trim().match(/^(.+)\/(\d+)\/(\d{2,4})-(\d{2,4})$/);
+  const x = parse(a), y = parse(b);
+  if (x && y) {
+    const year = m => Number(m[3]) + (m[3].length === 2 ? 2000 : 0);
+    return year(y) - year(x) || Number(y[2]) - Number(x[2]) || y[1].localeCompare(x[1]);
+  }
+  if (x || y) return x ? -1 : 1;
+  return String(b.number || '').localeCompare(String(a.number || ''), undefined, { numeric: true });
+}
+
 async function refreshList() {
   const rows = await readAll('id,revision,number,customer,status,updated_at');
   const list = $('savedList');
@@ -229,6 +241,7 @@ async function refreshList() {
     heading.textContent = label;
     list.append(heading);
     const section = rows.filter(row => row.status === state);
+    if (state === 'saved') section.sort(compareInvoiceNumbers);
     if (!section.length) {
       const empty = document.createElement('p');
       empty.textContent = state === 'draft' ? 'No pending drafts.' : 'No saved invoices.';
