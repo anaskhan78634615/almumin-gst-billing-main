@@ -38,9 +38,10 @@ const TABLE = 'billing_shared_invoices';
 const BACKUP_FORMAT = 'almumin-cloud-shared-v1';
 const db = window.supabase && SUPABASE_KEY !== 'YOUR_PUBLISHABLE_KEY'
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
     })
   : null;
+let authorized = false;
 let current = null;
 let dirty = false;
 let timer;
@@ -59,6 +60,7 @@ function report(error) {
 }
 
 function table() {
+  if (!authorized) throw new Error("Sign in as the authorized administrator.");
   if (!db) throw new Error('Set the project URL and publishable key in supabase-config.js and reload.');
   return db.from(TABLE);
 }
@@ -86,6 +88,7 @@ function displayInvoice(payload = {}) {
 }
 
 function queueDraftSave() {
+  if (!authorized) return;
   dirty = true;
   if (current?.status === 'saved') {
     status('Unsaved changes. Click Save Invoice to update.');
@@ -156,6 +159,7 @@ async function flushDraft() {
 }
 
 async function runAction(action) {
+  if (!authorized) return;
   if (busy) return;
   busy = true;
   const controls = document.querySelectorAll('.toolbar button, .wrap');
@@ -365,8 +369,10 @@ window.addEventListener('beforeunload', event => {
   }
 });
 displayInvoice();
-runAction(async () => {
-  status('Loading cloud invoices…');
-  await refreshList();
-  status('Ready. New invoices sync as drafts while you type.');
-});
+async function loadAuthenticatedInvoices() {
+  await runAction(async () => {
+    status('Loading cloud invoices…');
+    await refreshList();
+    status('Ready. New invoices sync as drafts while you type.');
+  });
+}
