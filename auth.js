@@ -1,6 +1,6 @@
 'use strict';
 // Public identifier, not a credential. Database RLS enforces the same identity.
-const ADMIN_UID = '56609b44-662e-47af-871c-f20bbfcfc45f';
+const ADMIN_UID = '495e8a28-709d-4bee-afd3-7db4c2ec6203';
 const gate = $('authGate'), app = $('privateApp'), msg = $('authMessage');
 let activated = false;
 function lockApp(message) {

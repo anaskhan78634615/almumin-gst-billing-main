@@ -13,6 +13,6 @@ grant select, delete on public.billing_shared_invoices to authenticated;
 grant insert (id, revision, number, customer, status, payload, updated_at) on public.billing_shared_invoices to authenticated;
 grant update (revision, number, customer, status, payload, updated_at) on public.billing_shared_invoices to authenticated;
 create policy admin_invoice_access on public.billing_shared_invoices for all to authenticated
-using ((select auth.uid()) = '56609b44-662e-47af-871c-f20bbfcfc45f'::uuid)
-with check ((select auth.uid()) = '56609b44-662e-47af-871c-f20bbfcfc45f'::uuid);
+using ((select auth.uid()) = '495e8a28-709d-4bee-afd3-7db4c2ec6203'::uuid)
+with check ((select auth.uid()) = '495e8a28-709d-4bee-afd3-7db4c2ec6203'::uuid);
 commit;
