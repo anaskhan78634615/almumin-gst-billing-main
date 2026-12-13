@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#122c50">
   <title>AL-MUMIN GST Billing</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("gst-theme") === "dark" ? "dark" : "light"; } catch(e) {}</script>
   <link rel="stylesheet" href="styles.css">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -15,12 +16,15 @@
 <div class="toolbar"><strong>AL-MUMIN GROUPS <small>GST-Billing</small></strong>
   <button id="menuToggle" type="button" aria-label="Open actions menu" aria-expanded="false" aria-controls="actionMenu">☰</button>
   <nav id="actionMenu" aria-label="Invoice actions" hidden>
-  <button onclick="startNewInvoice()" class="secondary">New Invoice</button>
-  <button onclick="saveInvoice()">Save Invoice</button>
-  <button onclick="window.print()">Print / Save PDF</button>
-  <button onclick="showSavedInvoices()" class="secondary">Saved Invoices</button>
-  <button onclick="exportInvoices()" class="secondary">Backup Invoices</button>
-  <button onclick="$('backupInput').click()" class="secondary">Import Backup</button>
+  <button onclick="startNewInvoice()" class="secondary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 11v6m-3-3h6"/></svg><span>New Invoice</span></button>
+  <button onclick="saveInvoice()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2ZM7 3v6h10V3M7 21v-8h10v8"/></svg><span>Save Invoice</span></button>
+  <button onclick="window.print()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v8H6zM17 12h1"/></svg><span>Print / Save PDF</span></button>
+  <button onclick="showSavedInvoices()" class="secondary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h12v15H8zM4 7v15h12"/></svg><span>Saved Invoices</span></button>
+  <button onclick="exportInvoices()" class="secondary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Backup Invoices</span></button>
+  <button onclick="$('backupInput').click()" class="secondary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><span>Import Backup</span></button>
+  <div class="appearance-label">Appearance</div>
+<button type="button" data-theme-choice="light" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Light Mode</span><span class="theme-check" aria-hidden="true">✓</span></button>
+<button type="button" data-theme-choice="dark" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg><span>Dark Mode</span><span class="theme-check" aria-hidden="true">✓</span></button>
   </nav>
   <input id="backupInput" type="file" accept=".json,application/json" style="display:none" onchange="importInvoices(this)">
 </div>

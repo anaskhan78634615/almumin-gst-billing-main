@@ -1,6 +1,13 @@
 (() => {
   const toggle = document.getElementById('menuToggle');
   const menu = document.getElementById('actionMenu');
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("gst-theme", theme); } catch(e) {}
+    menu.querySelectorAll("[data-theme-choice]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme)));
+  }
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  menu.querySelectorAll("[data-theme-choice]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.themeChoice)));
   function setMenu(open, focus = false) {
     menu.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));

@@ -324,3 +324,25 @@ body { min-width: 320px; }
 .saved-entry { display: flex; align-items: stretch; gap: 8px; }
 #savedList .saved-entry > button:first-child { flex: 1; min-width: 0; }
 #savedList .delete-invoice { width: auto; flex: 0 0 auto; background: #fee2e2; color: #991b1b; text-align: center; }
+
+@media screen {
+  #actionMenu { max-height: calc(100dvh - 90px); overflow-y: auto; }
+  #actionMenu button { display:flex; align-items:center; gap:12px; }
+  #actionMenu svg { width:21px; height:21px; flex:none; }
+  .appearance-label { border-top:1px solid #c8d2df; padding:10px 14px 4px; font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+  .theme-check { margin-left:auto; visibility:hidden; }
+  #actionMenu button[aria-pressed="true"] { background:#eaf1fa; }
+  [aria-pressed="true"] .theme-check { visibility:visible; }
+  html[data-theme="dark"] { color-scheme:dark; }
+  html[data-theme="dark"] body { background:#0f172a; color:#e2e8f0; }
+  html[data-theme="dark"] .panel, html[data-theme="dark"] #actionMenu { background:#1e293b; border-color:#475569; }
+  html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select { background:#111827; color:#f1f5f9; border-color:#64748b; }
+  html[data-theme="dark"] th { background:#334155; }
+  html[data-theme="dark"] th, html[data-theme="dark"] td, html[data-theme="dark"] .totals div, html[data-theme="dark"] .appearance-label { border-color:#475569; }
+  html[data-theme="dark"] .hint, html[data-theme="dark"] .saved-panel summary small { color:#b8c5d6; }
+  html[data-theme="dark"] .saved-panel summary { color:#e2e8f0; }
+  html[data-theme="dark"] #actionMenu button { background:#1e293b; color:#e2e8f0; }
+  html[data-theme="dark"] #actionMenu button:hover, html[data-theme="dark"] #actionMenu button:focus-visible, html[data-theme="dark"] #actionMenu button[aria-pressed="true"] { background:#334155; }
+  html[data-theme="dark"] button.secondary { background:#334155; color:#f1f5f9; }
+  html[data-theme="dark"] #savedList .delete-invoice { background:#55252e; color:#fecaca; }
+}
