@@ -380,3 +380,9 @@ body { min-width: 320px; }
 .auth-card label {text-align:left;}
 #passwordToggle {justify-self:end;width:auto;min-height:36px;}
 #customerPick,.productPick {width:100%;margin-top:4px;min-width:0;}
+
+#savedList .edit-invoice {display:flex;align-items:center;gap:5px;border:1px solid #2563eb;color:#1d4ed8;background:transparent;border-radius:24px;padding:7px 10px;min-height:36px;width:auto;flex:0 0 auto;}
+#savedList .edit-invoice svg {width:17px;height:17px;flex:none;}
+html[data-theme="dark"] #savedList .edit-invoice {color:#93c5fd;border-color:#60a5fa;}
+#invoice[readonly] {opacity:.8;}
+@media(max-width:480px){#savedList .saved-entry{flex-wrap:wrap;}#savedList .saved-entry > button:first-child{flex-basis:100%;}#savedList .edit-invoice{margin-left:auto;}}

@@ -48,6 +48,20 @@ let timer;
 let pendingWrite;
 let busy = false;
 let conflict = false;
+let originalSavedPayload = null;
+function updateEditMode() {
+  const editing = current?.status === 'saved';
+  $('invoice').readOnly = editing;
+  $('saveInvoiceLabel').textContent = editing ? 'Update Invoice' : 'Save Invoice';
+  $('updateInvoiceBar').hidden = !editing;
+}
+function validateSavedEdit(payload, original, received) {
+  if (!original || payload.invoice.trim() !== original.invoice.trim()) throw Error('Original invoice number cannot be changed.');
+  const revisedTotal = Math.round(paisa(payload.rows.reduce((sum,r)=>sum+lineCalc(r).gross,0)));
+  if (revisedTotal < received) throw Error('Updated invoice total cannot be below recorded payments.');
+  if (received > 0 && customerKey(payload) !== customerKey(original)) throw Error('Cannot change the customer identity of an invoice with recorded payments.');
+}
+
 
 function status(message) {
   $('syncStatus').textContent = message;
@@ -91,7 +105,7 @@ function queueDraftSave() {
   if (!authorized) return;
   dirty = true;
   if (current?.status === 'saved') {
-    status('Unsaved changes. Click Save Invoice to update.');
+    status('Unsaved changes. Click Update Invoice to update.');
     return;
   }
   if (busy || conflict) return;
@@ -131,6 +145,8 @@ async function writeInvoice(state) {
       throw new Error('This bill changed on another device. Reopen it from the list to load the latest copy.');
     }
     current = row;
+    if (state === 'saved') originalSavedPayload = payload;
+    updateEditMode();
     status(state === 'draft' ? 'Draft synced to Supabase.' : 'Invoice saved to Supabase.');
   } catch (error) {
     dirty = true;
@@ -187,6 +203,7 @@ function startNewInvoice() {
   return runAction(async () => {
     if (!await beforeSwitch()) return;
     current = null;
+    originalSavedPayload = null; updateEditMode();
     dirty = false;
     conflict = false;
     displayInvoice();
@@ -201,7 +218,12 @@ function saveInvoice() {
     if (pendingWrite) await pendingWrite;
     if (conflict) throw new Error('Reopen this invoice to load the latest copy before saving.');
     const wasNew = current?.status !== 'saved';
-    await ensureCustomer(formData());
+    if (!wasNew) {
+      validateSavedEdit(formData(), originalSavedPayload, paid({id:current.id}));
+      if (!confirm('Update this saved invoice? Already issued GST invoices may require a formal correction. Payment validation covers this browser only.')) return;
+    } else {
+      await ensureCustomer(formData());
+    }
     await writeInvoice('saved');
     if (wasNew && typeof biz !== 'undefined') { biz.newBills.push(current.id); persist(); }
     await refreshList();
@@ -260,6 +282,15 @@ async function refreshList() {
       const entry = document.createElement('div');
       entry.className = 'saved-entry';
       entry.append(button);
+      if (state === 'saved') {
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.className = 'edit-invoice';
+        edit.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 5 5L8 21H3v-5L16 3zM13 6l5 5"/></svg><span>Edit</span>';
+        edit.setAttribute('aria-label', 'Edit invoice ' + row.number);
+        edit.addEventListener('click', () => openInvoice(row.id));
+        entry.append(edit);
+      }
       if (state === 'saved' || state === 'draft') {
         const remove = document.createElement('button');
         remove.type = 'button';
@@ -292,6 +323,7 @@ function deleteSavedInvoice(row) {
     if (current?.id === row.id) {
       clearTimeout(timer);
       current = null; dirty = false; conflict = false;
+      originalSavedPayload = null; updateEditMode();
       displayInvoice();
     }
     if (typeof biz !== 'undefined') { biz.verified = biz.verified.filter(id => id !== row.id); biz.newBills = biz.newBills.filter(id => id !== row.id); bills = bills.filter(b => b.id !== row.id); persist(); refreshChoices(); }
@@ -314,9 +346,12 @@ function openInvoice(id) {
       .select('id,revision,status,payload').eq('id', id).single());
     displayInvoice(payload);
     current = row;
+    originalSavedPayload = row.status === 'saved' ? payload : null;
+    updateEditMode();
+    showBilling();
     dirty = false;
     conflict = false;
-    status(row.status === 'draft' ? 'Draft opened.' : 'Invoice opened.');
+    status(row.status === 'draft' ? 'Draft opened.' : 'Editing saved invoice. Click Update Invoice to save changes.');
     window.scrollTo(0, 0);
   });
 }
