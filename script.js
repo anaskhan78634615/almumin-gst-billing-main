@@ -38,7 +38,7 @@ const TABLE = 'billing_shared_invoices';
 const BACKUP_FORMAT = 'almumin-cloud-shared-v1';
 const db = window.supabase && SUPABASE_KEY !== 'YOUR_PUBLISHABLE_KEY'
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
     })
   : null;
 let current = null;
@@ -215,7 +215,7 @@ async function readAll(columns) {
 }
 
 async function refreshList() {
-  const rows = await readAll('id,number,customer,status,updated_at');
+  const rows = await readAll('id,revision,number,customer,status,updated_at');
   const list = $('savedList');
   list.replaceChildren();
   for (const [state, label] of [['draft', 'Pending Drafts'], ['saved', 'Saved Invoices']]) {
@@ -234,9 +234,40 @@ async function refreshList() {
       button.className = 'secondary';
       button.textContent = [row.number || 'Untitled draft', row.customer].filter(Boolean).join(' — ');
       button.addEventListener('click', () => openInvoice(row.id));
-      list.append(button);
+      const entry = document.createElement('div');
+      entry.className = 'saved-entry';
+      entry.append(button);
+      if (state === 'saved') {
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'delete-invoice';
+        remove.textContent = 'Delete';
+        remove.setAttribute('aria-label', 'Delete invoice ' + row.number);
+        remove.addEventListener('click', () => deleteSavedInvoice(row));
+        entry.append(remove);
+      }
+      list.append(entry);
     }
   }
+}
+
+function deleteSavedInvoice(row) {
+  return runAction(async () => {
+    if (!confirm('Permanently delete invoice ' + row.number + '? This cannot be undone without a backup.')) return;
+    if (current?.id === row.id && dirty && !confirm('Discard unsaved changes to this invoice too?')) return;
+    if (current?.id !== row.id) await flushDraft();
+    if (pendingWrite) await pendingWrite;
+    const removed = checked(await table().delete().eq('id', row.id)
+      .eq('revision', row.revision).eq('status', 'saved').select('id'));
+    if (removed.length !== 1) throw new Error('Invoice not deleted. Refresh the list; it may have changed or access may be denied.');
+    if (current?.id === row.id) {
+      clearTimeout(timer);
+      current = null; dirty = false; conflict = false;
+      displayInvoice();
+    }
+    status('Invoice deleted.');
+    try { await refreshList(); } catch (error) { status('Invoice deleted. Refresh the saved list to update it.'); }
+  });
 }
 
 function loadList() {
@@ -323,8 +354,45 @@ window.addEventListener('beforeunload', event => {
   }
 });
 displayInvoice();
-runAction(async () => {
-  status('Loading cloud invoices…');
+async function unlockBilling() {
   await refreshList();
+  $('loginPanel').hidden = true;
+  document.querySelector('.toolbar').hidden = false;
+  document.querySelector('.wrap').hidden = false;
   status('Ready. New invoices sync as drafts while you type.');
+}
+$('loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = event.submitter;
+  if (button) button.disabled = true;
+  try {
+    if (!db) throw new Error('Configure Supabase first.');
+    const result = await db.auth.signInWithPassword({email: $('loginEmail').value.trim(), password: $('loginPassword').value});
+    if (result.error) throw result.error;
+    $('loginPassword').value = '';
+    await unlockBilling();
+  } catch (error) { $('loginStatus').textContent = error.message; }
+  finally { if (button) button.disabled = false; }
 });
+async function logoutBilling() {
+  if (busy) return;
+  await runAction(async () => {
+    if (!await beforeSwitch()) return;
+    const result = await db.auth.signOut();
+    if (result.error) throw result.error;
+    clearTimeout(timer); current = null; dirty = false; conflict = false;
+    displayInvoice(); $('savedList').replaceChildren();
+    document.querySelector('.toolbar').hidden = true;
+    document.querySelector('.wrap').hidden = true;
+    $('loginPanel').hidden = false;
+    $('loginStatus').textContent = 'Logged out.';
+  });
+}
+(async () => {
+  try {
+    if (!db) return;
+    const {data, error} = await db.auth.getSession();
+    if (error) throw error;
+    if (data.session) await unlockBilling();
+  } catch (error) { $('loginStatus').textContent = error.message; }
+})();

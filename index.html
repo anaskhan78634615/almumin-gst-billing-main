@@ -12,7 +12,13 @@
 <body>
 
 
-<div class="toolbar"><strong>AL-MUMIN GROUPS <small>GST-Billing</small></strong>
+<section id="loginPanel" class="panel cloud-login">
+<h2>GST-Billing Login</h2>
+<form id="loginForm"><label>Company Email<input id="loginEmail" type="email" autocomplete="username" required></label>
+<label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+<button type="submit">Login</button></form><p id="loginStatus" role="status"></p>
+</section>
+<div class="toolbar" hidden><strong>AL-MUMIN GROUPS <small>GST-Billing</small></strong>
   <button id="menuToggle" type="button" aria-label="Open actions menu" aria-expanded="false" aria-controls="actionMenu">☰</button>
   <nav id="actionMenu" aria-label="Invoice actions" hidden>
   <button onclick="startNewInvoice()" class="secondary">New Invoice</button>
@@ -21,10 +27,11 @@
   <button onclick="showSavedInvoices()" class="secondary">Saved Invoices</button>
   <button onclick="exportInvoices()" class="secondary">Backup Invoices</button>
   <button onclick="$('backupInput').click()" class="secondary">Import Backup</button>
+  <button onclick="logoutBilling()" class="secondary">Logout</button>
   </nav>
   <input id="backupInput" type="file" accept=".json,application/json" style="display:none" onchange="importInvoices(this)">
 </div>
-  <main class="wrap">
+  <main class="wrap" hidden>
     <section class="panel">
       <h2>Invoice & Customer Details</h2>
       <div class="fields">

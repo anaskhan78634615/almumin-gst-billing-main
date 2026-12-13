@@ -381,3 +381,11 @@ body { min-width: 320px; }
   }
   @media (max-width: 360px) { .fields { grid-template-columns: 1fr; } .panel { padding: 12px; } }
 }
+
+[hidden] { display: none !important; }
+.cloud-login { max-width: 440px; margin: 24px auto; }
+.cloud-login label { margin-bottom: 12px; }
+.saved-entry { display: flex; align-items: stretch; gap: 8px; }
+#savedList .saved-entry > button:first-child { flex: 1; min-width: 0; }
+#savedList .delete-invoice { width: auto; flex: 0 0 auto; background: #fee2e2; color: #991b1b; text-align: center; }
+@media print { #loginPanel { display: none !important; } }
