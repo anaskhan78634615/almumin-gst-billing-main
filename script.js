@@ -234,40 +234,49 @@ async function refreshList() {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'secondary';
-      button.textContent = [row.number || 'Untitled draft', row.customer].filter(Boolean).join(' — ');
+      button.className = 'saved-open';
+      const number = document.createElement('strong'); number.textContent = row.number || 'Untitled draft';
+      const customer = document.createElement('span'); customer.textContent = row.customer || 'No customer';
+      button.append(number, customer);
       button.addEventListener('click', () => openInvoice(row.id));
       const entry = document.createElement('div');
       entry.className = 'saved-entry';
       entry.append(button);
-      if (state === 'saved') {
+      if (state === 'saved' || state === 'draft') {
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'delete-invoice';
-        remove.textContent = 'Delete';
-        remove.setAttribute('aria-label', 'Delete invoice ' + row.number);
+        remove.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg><span>Delete</span>';
+        remove.setAttribute('aria-label', 'Delete ' + state + ' ' + (row.number || 'Untitled draft')); 
         remove.addEventListener('click', () => deleteSavedInvoice(row));
         entry.append(remove);
       }
       list.append(entry);
     }
   }
+  if (typeof refreshBusinessInvoices === 'function') { try { await refreshBusinessInvoices(); } catch (error) { console.warn('Customer suggestions could not refresh', error); } }
 }
 
 function deleteSavedInvoice(row) {
   return runAction(async () => {
-    if (!confirm('Permanently delete invoice ' + row.number + '? This cannot be undone without a backup.')) return;
+    if (typeof biz !== 'undefined' && biz.payments.some(p => p.bill === row.id)) throw new Error('This invoice has recorded payments. Review its ledger before deletion.');
+    if (!confirm('Permanently delete ' + (row.status === 'draft' ? 'draft ' : 'invoice ') + (row.number || 'Untitled draft') + '? This cannot be undone without a backup.')) return;
+    clearTimeout(timer);
     if (current?.id === row.id && dirty && !confirm('Discard unsaved changes to this invoice too?')) return;
     if (current?.id !== row.id) await flushDraft();
     if (pendingWrite) await pendingWrite;
+    // Use the latest revision only for a write completed by this device.
+    const revision = current?.id === row.id && current.status === row.status ? current.revision : row.revision;
     const removed = checked(await table().delete().eq('id', row.id)
-      .eq('revision', row.revision).eq('status', 'saved').select('id'));
+      .eq('revision', revision).eq('status', row.status).select('id'));
     if (removed.length !== 1) throw new Error('Invoice not deleted. Refresh the list; it may have changed or access may be denied.');
     if (current?.id === row.id) {
       clearTimeout(timer);
       current = null; dirty = false; conflict = false;
       displayInvoice();
     }
-    status('Invoice deleted.');
+    if (typeof biz !== 'undefined') { biz.verified = biz.verified.filter(id => id !== row.id); biz.newBills = biz.newBills.filter(id => id !== row.id); bills = bills.filter(b => b.id !== row.id); persist(); refreshChoices(); }
+    status(row.status === 'draft' ? 'Draft deleted.' : 'Invoice deleted.');
     try { await refreshList(); } catch (error) { status('Invoice deleted. Refresh the saved list to update it.'); }
   });
 }

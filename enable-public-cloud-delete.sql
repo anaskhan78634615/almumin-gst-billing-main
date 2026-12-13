@@ -13,5 +13,5 @@ drop policy if exists shared_invoice_delete on public.billing_shared_invoices;
 create policy shared_invoice_read on public.billing_shared_invoices for select to anon using (true);
 create policy shared_invoice_insert on public.billing_shared_invoices for insert to anon with check (true);
 create policy shared_invoice_update on public.billing_shared_invoices for update to anon using (true) with check (true);
-create policy shared_invoice_delete on public.billing_shared_invoices for delete to anon using (status = 'saved');
+create policy shared_invoice_delete on public.billing_shared_invoices for delete to anon using (status in ('saved', 'draft'));
 commit;
