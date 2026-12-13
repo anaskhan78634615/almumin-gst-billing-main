@@ -42,3 +42,5 @@ $('authLogout').addEventListener('click', async () => {
   try { const {data,error} = await db.auth.getSession(); if(error) throw error; await activate(data.session); }
   catch(e) { lockApp(e.message || 'Session check failed.'); }
 })();
+
+$('passwordToggle').addEventListener('click',()=>{const p=$('authPassword'),b=$('passwordToggle');const show=p.type==='password';p.type=show?'text':'password';b.textContent=show?'Hide password':'Show password';b.setAttribute('aria-pressed',String(show));});

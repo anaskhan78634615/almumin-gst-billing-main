@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
-<section id="authGate" aria-labelledby="authTitle"><form id="authForm" class="panel auth-card"><header class="auth-brand"><img class="auth-logo" src="icons/aeron-login.webp" alt="Aeron Professional" width="144" height="144"><h1 id="authTitle">AL-MUMIN GROUPS</h1><p>GST Billing &amp; Business Management</p><h2>Secure Admin Access</h2></header><label>Email Address<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><p class="hint">Your session stays signed in on this browser. Use Lock / Sign out on shared devices.</p><button id="authSubmit" type="submit">Secure Login</button><p id="authMessage" role="status">Checking session…</p></form></section>
+<section id="authGate" aria-labelledby="authTitle"><form id="authForm" class="panel auth-card"><header class="auth-brand"><img class="auth-logo" src="icons/aeron-login.webp" alt="Aeron Professional" width="144" height="144"><h1 id="authTitle">AL-MUMIN GROUPS</h1><p>GST Billing &amp; Business Management</p><h2>Secure Admin Access</h2></header><label>Email Address<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><button type="button" id="passwordToggle" aria-controls="authPassword" aria-pressed="false">Show password</button><p class="hint">Your session stays signed in on this browser. Use Lock / Sign out on shared devices.</p><button id="authSubmit" type="submit">Secure Login</button><p id="authMessage" role="status">Checking session…</p></form></section>
 <div id="privateApp" hidden inert>
 
 
@@ -30,7 +30,7 @@
       <div class="fields">
         <label>Invoice Number<input id="invoice" value="AR/0/26-27"></label>
         <label>Invoice Date<input id="date" type="date"></label>
-        <label>Customer Name<input id="customer" list="customerChoices"></label>
+        <label>Customer Name<input id="customer" list="customerChoices"><select id="customerPick" aria-label="Choose customer from master"></select></label>
         <label>Customer GSTIN<input id="gstin"></label>
         <label>Customer Address<textarea id="address"></textarea></label>
         <label>Customer Email<input id="email" type="email"></label>
@@ -55,9 +55,9 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="supabase-config.js" defer></script>
-<script src="script.js?v=sort2" defer></script>
+<script src="script.js?v=master3" defer></script>
 <script src="interface.js" defer></script>
-<script src="business.js?v=sort2" defer></script>
-<script src="auth.js?v=secure1" defer></script>
+<script src="business.js?v=master3" defer></script>
+<script src="auth.js?v=master3" defer></script>
 </body>
 </html>

@@ -201,6 +201,7 @@ function saveInvoice() {
     if (pendingWrite) await pendingWrite;
     if (conflict) throw new Error('Reopen this invoice to load the latest copy before saving.');
     const wasNew = current?.status !== 'saved';
+    await ensureCustomer(formData());
     await writeInvoice('saved');
     if (wasNew && typeof biz !== 'undefined') { biz.newBills.push(current.id); persist(); }
     await refreshList();
@@ -276,6 +277,7 @@ async function refreshList() {
 
 function deleteSavedInvoice(row) {
   return runAction(async () => {
+    if (!mastersReady) throw new Error('Customer Master not loaded. Reload before deleting.');
     if (typeof biz !== 'undefined' && biz.payments.some(p => p.bill === row.id)) throw new Error('This invoice has recorded payments. Review its ledger before deletion.');
     if (!confirm('Permanently delete ' + (row.status === 'draft' ? 'draft ' : 'invoice ') + (row.number || 'Untitled draft') + '? This cannot be undone without a backup.')) return;
     clearTimeout(timer);
@@ -386,6 +388,8 @@ async function loadAuthenticatedInvoices() {
   await runAction(async () => {
     status('Loading cloud invoices…');
     await refreshList();
+    await refreshBusinessInvoices();
+    await initializeMasters();
     status('Ready. New invoices sync as drafts while you type.');
   });
 }

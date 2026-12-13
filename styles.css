@@ -378,3 +378,5 @@ body { min-width: 320px; }
 .auth-card .auth-brand h2 {font-size:1.1rem;}
 .auth-card .auth-brand p {line-height:1.4;}
 .auth-card label {text-align:left;}
+#passwordToggle {justify-self:end;width:auto;min-height:36px;}
+#customerPick,.productPick {width:100%;margin-top:4px;min-width:0;}
