@@ -220,6 +220,7 @@ function saveInvoice() {
     await loadPaymentState();
     const wasNew = current?.status !== 'saved';
     if (!wasNew) {
+      if (biz.returns.some(r=>r.bill===current.id)) throw Error("Invoice has credit notes; editing is blocked to preserve return history.");
       validateSavedEdit(formData(), originalSavedPayload, paid({id:current.id}));
       if (!confirm('Update this saved invoice? Already issued GST invoices may require a formal correction. Payment validation uses latest cloud payment data.')) return;
     } else {
@@ -311,6 +312,7 @@ function deleteSavedInvoice(row) {
   return runAction(async () => {
     if (!mastersReady) throw new Error('Customer Master not loaded. Reload before deleting.');
     await loadPaymentState();
+    if (biz.returns.some(r=>r.bill===row.id)) throw Error('Invoice has credit notes and cannot be deleted.');
     if (typeof biz !== 'undefined' && biz.payments.some(p => p.bill === row.id)) throw new Error('This invoice has recorded payments. Review its ledger before deletion.');
     if (!confirm('Permanently delete ' + (row.status === 'draft' ? 'draft ' : 'invoice ') + (row.number || 'Untitled draft') + '? This cannot be undone without a backup.')) return;
     clearTimeout(timer);
