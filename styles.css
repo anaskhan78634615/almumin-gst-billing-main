@@ -386,3 +386,11 @@ body { min-width: 320px; }
 html[data-theme="dark"] #savedList .edit-invoice {color:#93c5fd;border-color:#60a5fa;}
 #invoice[readonly] {opacity:.8;}
 @media(max-width:480px){#savedList .saved-entry{flex-wrap:wrap;}#savedList .saved-entry > button:first-child{flex-basis:100%;}#savedList .edit-invoice{margin-left:auto;}}
+
+@media screen {
+.monthly-section{margin-top:24px;border:1px solid #c8d2df;border-radius:10px;padding:16px;min-width:0}
+.monthly-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.monthly-section h3{margin:0 0 12px;font-size:16px}.monthly-heading select{min-width:115px}
+.monthly-table table{min-width:620px}.monthly-table th,.monthly-table td{padding:9px}.monthly-table thead th,.monthly-table tfoot th{background:#164e63;color:white}.monthly-table th,.monthly-table td{text-align:center;vertical-align:middle}.monthly-table td:nth-child(n+3),.monthly-table tfoot th:not(:first-child){font-variant-numeric:tabular-nums}.monthly-table tbody tr:nth-child(even){background:#eef2f7}
+.monthly-chart-scroll{overflow-x:auto}.monthly-chart{width:100%;min-width:620px;display:block}.monthly-chart text{fill:currentColor;stroke:none;font-size:12px}.monthly-grid{stroke:#94a3b8;stroke-dasharray:4 4;opacity:.5}.monthly-bar{fill:#3b82f6;stroke:none}.monthly-trend{stroke:#b77908;stroke-width:2.5;fill:none}.monthly-point{fill:#b77908;stroke:none}.monthly-legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:13px}.monthly-legend span:first-child{color:#2563eb}.monthly-legend span:last-child{color:#946000}
+html[data-theme="dark"] .monthly-section{border-color:#475569}html[data-theme="dark"] .monthly-table tbody tr:nth-child(even){background:#182334}html[data-theme="dark"] .monthly-table thead th,html[data-theme="dark"] .monthly-table tfoot th{background:#164e63}html[data-theme="dark"] .monthly-trend{stroke:#fbbf24}html[data-theme="dark"] .monthly-point{fill:#fbbf24}html[data-theme="dark"] .monthly-legend span:first-child{color:#60a5fa}html[data-theme="dark"] .monthly-legend span:last-child{color:#fbbf24}
+}
