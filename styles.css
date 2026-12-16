@@ -378,7 +378,13 @@ body { min-width: 320px; }
 .auth-card .auth-brand h2 {font-size:1.1rem;}
 .auth-card .auth-brand p {line-height:1.4;}
 .auth-card label {text-align:left;}
-#passwordToggle {justify-self:end;width:auto;min-height:36px;}
+.auth-password-field {display:grid;gap:6px;}
+.auth-password-wrap {position:relative;}
+.auth-password-wrap #authPassword {padding-right:48px;}
+#passwordToggle {position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:36px;min-height:0;padding:0;border:0;background:transparent;color:inherit;box-shadow:none;border-radius:6px;cursor:pointer;}
+#passwordToggle:focus-visible {outline:2px solid currentColor;outline-offset:-2px;}
+#passwordToggle .password-eye-slash {display:none;}
+#passwordToggle[aria-pressed="true"] .password-eye-slash {display:block;}
 #customerPick,.productPick {width:100%;margin-top:4px;min-width:0;}
 
 #savedList .edit-invoice {display:flex;align-items:center;gap:5px;border:1px solid #2563eb;color:#1d4ed8;background:transparent;border-radius:24px;padding:7px 10px;min-height:36px;width:auto;flex:0 0 auto;}

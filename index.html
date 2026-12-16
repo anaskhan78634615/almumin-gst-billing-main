@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#122c50">
   <title>AL-MUMIN GST Billing</title>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("gst-theme") === "dark" ? "dark" : "light"; } catch(e) {}</script>
-  <link rel="stylesheet" href="styles.css?v=monthly-dashboard2">
+  <link rel="stylesheet" href="styles.css?v=passwordeye1">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
-<section id="authGate" aria-labelledby="authTitle"><form id="authForm" class="panel auth-card"><header class="auth-brand"><img class="auth-logo" src="icons/aeron-login.webp" alt="Aeron Professional" width="144" height="144"><h1 id="authTitle">AL-MUMIN GROUPS</h1><p>GST Billing &amp; Business Management</p><h2>Secure Admin Access</h2></header><label>Email Address<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><button type="button" id="passwordToggle" aria-controls="authPassword" aria-pressed="false">Show password</button><p class="hint">Your session stays signed in on this browser. Use Lock / Sign out on shared devices.</p><button id="authSubmit" type="submit">Secure Login</button><p id="authMessage" role="status">Checking session…</p></form></section>
+<section id="authGate" aria-labelledby="authTitle"><form id="authForm" class="panel auth-card"><header class="auth-brand"><img class="auth-logo" src="icons/aeron-login.webp" alt="Aeron Professional" width="144" height="144"><h1 id="authTitle">AL-MUMIN GROUPS</h1><p>GST Billing &amp; Business Management</p><h2>Secure Admin Access</h2></header><label>Email Address<input id="authEmail" type="email" autocomplete="username" required></label><div class="auth-password-field"><label for="authPassword">Password</label><div class="auth-password-wrap"><input id="authPassword" type="password" autocomplete="current-password" required><button type="button" id="passwordToggle" aria-controls="authPassword" aria-pressed="false" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="password-eye-slash" d="M3 3l18 18"/></svg></button></div></div><p class="hint">Your session stays signed in on this browser. Use Lock / Sign out on shared devices.</p><button id="authSubmit" type="submit">Secure Login</button><p id="authMessage" role="status">Checking session…</p></form></section>
 <div id="privateApp" hidden inert>
 
 
@@ -58,6 +58,6 @@
 <script src="script.js?v=accounting5" defer></script>
 <script src="interface.js" defer></script>
 <script src="business.js?v=oldpayments1" defer></script>
-<script src="auth.js?v=accounting5" defer></script>
+<script src="auth.js?v=passwordeye1" defer></script>
 </body>
 </html>

@@ -43,4 +43,4 @@ $('authLogout').addEventListener('click', async () => {
   catch(e) { lockApp(e.message || 'Session check failed.'); }
 })();
 
-$('passwordToggle').addEventListener('click',()=>{const p=$('authPassword'),b=$('passwordToggle');const show=p.type==='password';p.type=show?'text':'password';b.textContent=show?'Hide password':'Show password';b.setAttribute('aria-pressed',String(show));});
+$('passwordToggle').addEventListener('click',()=>{const p=$('authPassword'),b=$('passwordToggle');const show=p.type==='password';p.type=show?'text':'password';b.setAttribute('aria-label',show?'Hide password':'Show password');b.title=show?'Hide password':'Show password';b.setAttribute('aria-pressed',String(show));});
